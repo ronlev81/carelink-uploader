@@ -97,7 +97,7 @@ def _load_cookies(patient_id):
         env = os.environ.get('COOKIE_JAR')
         if env:
             try:
-                cookies = json.loads(env)
+                cookies = json.loads(env.lstrip('﻿'))   # tolerate a BOM a Windows pipe may add
                 print(f'{patient_id}: loaded {len(cookies)} cookies from COOKIE_JAR env (seed)')
                 _save_cookies(patient_id, cookies)
                 return cookies
